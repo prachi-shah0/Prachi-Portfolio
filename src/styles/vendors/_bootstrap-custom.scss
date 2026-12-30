@@ -1,0 +1,76 @@
+// =============================================================================
+// BOOTSTRAP 5 CUSTOM SCSS INTEGRATION (LAYERED SAFELY BELOW TAILWIND UTILITIES)
+// Overrides Bootstrap theme variables with the fixed Violet Night palette
+// and Satoshi typography so Bootstrap grid, buttons, cards, badges, pills,
+// and accordions match the portfolio seamlessly.
+// =============================================================================
+
+@layer bootstrap {
+  // 1. Color system overrides
+  $primary:   #004AAD; // Royal Cobalt
+  $secondary: #7A5498; // Soft Lavender
+  $dark:      #2D1C42; // Violet Night
+  $info:      #5C6FC6; // Periwinkle Sky
+  $indigo:    #2F236B; // Deep Indigo
+  $light:     #FAF8FC; // Editorial Canvas
+
+  $body-bg:    #FAF8FC;
+  $body-color: #1E162B;
+  $link-color: #004AAD;
+  $link-hover-color: #2F236B;
+
+  // 2. Typography overrides (Satoshi)
+  $font-family-sans-serif: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  $headings-font-weight:   800;
+  $headings-color:         #1E162B;
+
+  // 3. Component & Layout overrides
+  $border-radius:          0.875rem;
+  $border-radius-sm:       0.625rem;
+  $border-radius-lg:       1.25rem;
+  $border-radius-pill:     50rem;
+
+  $btn-font-weight:        600;
+  $btn-padding-y:          0.7rem;
+  $btn-padding-x:          1.4rem;
+  $btn-border-radius:      0.75rem;
+
+  $card-border-radius:     1.25rem;
+  $card-border-color:      rgba(45, 28, 66, 0.10);
+  $card-bg:                #FFFFFF;
+
+  $nav-pills-border-radius:     50rem;
+  $nav-pills-link-active-color: #2D1C42;
+  $nav-pills-link-active-bg:    rgba(122, 84, 152, 0.16);
+
+  $accordion-border-color:      rgba(45, 28, 66, 0.10);
+  $accordion-button-active-bg:  rgba(92, 111, 198, 0.12);
+  $accordion-button-active-color: #2D1C42;
+  $accordion-button-focus-box-shadow: 0 0 0 0.2rem rgba(0, 74, 173, 0.2);
+
+  $badge-font-weight:      600;
+  $badge-padding-y:        0.42em;
+  $badge-padding-x:        0.78em;
+  $badge-border-radius:    50rem;
+
+  // 4. Modular Bootstrap 5 imports
+  @import "bootstrap/scss/functions";
+  @import "bootstrap/scss/variables";
+  @import "bootstrap/scss/variables-dark";
+  @import "bootstrap/scss/maps";
+  @import "bootstrap/scss/mixins";
+  @import "bootstrap/scss/utilities";
+
+  @import "bootstrap/scss/root";
+  @import "bootstrap/scss/containers";
+  @import "bootstrap/scss/grid";
+  @import "bootstrap/scss/buttons";
+  @import "bootstrap/scss/transitions";
+  @import "bootstrap/scss/badge";
+  @import "bootstrap/scss/card";
+  @import "bootstrap/scss/nav";
+  @import "bootstrap/scss/navbar";
+  @import "bootstrap/scss/accordion";
+  @import "bootstrap/scss/helpers";
+  @import "bootstrap/scss/utilities/api";
+}

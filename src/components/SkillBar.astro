@@ -1,0 +1,31 @@
+---
+import type { SkillBarItem } from '../data/portfolio';
+
+export interface Props {
+  skill: SkillBarItem;
+  delay?: number;
+}
+
+const { skill, delay = 100 } = Astro.props;
+---
+
+<div class="skill-bar" style={`--reveal-delay: ${delay}ms;`}>
+  <div class="flex items-center justify-between gap-3 mb-1.5">
+    <span class="text-sm font-bold text-ink">{skill.label}</span>
+    <span class="text-xs font-bold text-ink-muted tabular-nums shrink-0">{skill.percentage}%</span>
+  </div>
+  <div
+    class="skill-bar__track"
+    role="progressbar"
+    aria-valuenow={skill.percentage}
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-label={skill.label}
+  >
+    <div
+      class={`skill-bar__fill skill-bar__fill--${skill.tone}`}
+      data-target-width
+      style={`--bar-width: ${skill.percentage}%; width: ${skill.percentage}%;`}
+    ></div>
+  </div>
+</div>

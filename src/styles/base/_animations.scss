@@ -1,0 +1,184 @@
+@use '../abstracts/variables' as *;
+
+// =============================================================================
+// SIMPLE & ELEGANT SKETCH-STYLE ANIMATIONS
+// Hand-drawn pen stroke draws, gentle organic floats, living ink blobs,
+// and crisp scroll-triggered reveals (with reduced-motion support).
+// =============================================================================
+
+@keyframes sketchDraw {
+  from {
+    stroke-dashoffset: var(--sketch-length, 220);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brushSweep {
+  from {
+    transform: rotate(-0.7deg) scaleX(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotate(-0.7deg) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sketchFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--float-rotate, -3deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--float-rotate, -3deg) + 1.4deg));
+  }
+}
+
+@keyframes sketchPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes sketchDoodleBreath {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes blobOrganic {
+  0%, 100% {
+    border-radius: 58% 42% 48% 52% / 44% 58% 42% 56%;
+  }
+  50% {
+    border-radius: 48% 52% 58% 42% / 54% 46% 54% 46%;
+  }
+}
+
+// 1. Hand-drawn SVG stroke draw-in
+.sketch-stroke {
+  stroke-dasharray: var(--sketch-length, 220);
+  stroke-dashoffset: var(--sketch-length, 220);
+  animation: sketchDraw 1.05s $ease-editorial 0.25s forwards;
+}
+
+.sketch-rays path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset 0.75s $ease-editorial;
+}
+
+.is-visible .sketch-rays path,
+.sketch-rays--auto path {
+  stroke-dashoffset: 0;
+}
+
+// 2. Animated editorial brush highlight under display text
+.brush-accent::after {
+  transform-origin: left center;
+  animation: brushSweep 0.85s $ease-editorial 0.3s both;
+}
+
+// 3. Gentle floating handwritten notes & sticky notes
+.sketch-float {
+  --float-rotate: -4deg;
+  animation: sketchFloat 5.4s ease-in-out infinite;
+}
+
+.sketch-float--sticky {
+  --float-rotate: 3.5deg;
+  animation: sketchFloat 6.2s ease-in-out infinite;
+}
+
+.sketch-float--dark {
+  --float-rotate: -5deg;
+  animation: sketchFloat 5.8s ease-in-out infinite;
+}
+
+.sketch-doodle {
+  animation: sketchDoodleBreath 4.8s ease-in-out infinite;
+}
+
+// 4. Organic living watercolor blobs on capability cards
+.capability-card:hover .capability-card__blob {
+  animation: blobOrganic 3.2s ease-in-out infinite;
+}
+
+// 5. Scroll-triggered ink-on-paper reveals
+[data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.68s $ease-editorial var(--reveal-delay, 0ms),
+    transform 0.68s $ease-editorial var(--reveal-delay, 0ms);
+}
+
+[data-reveal='up'] {
+  transform: translateY(22px);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-28px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(28px);
+}
+
+[data-reveal='scale'] {
+  transform: scale(0.96) translateY(14px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+// 6. Scroll-triggered skill bar ink fill
+.skill-bar__fill[data-target-width] {
+  width: 0 !important;
+  transition: width 1.05s $ease-editorial var(--reveal-delay, 120ms);
+}
+
+.skill-bar.is-visible .skill-bar__fill[data-target-width] {
+  width: var(--bar-width, 0%) !important;
+}
+
+// Respect user accessibility preference
+@media (prefers-reduced-motion: reduce) {
+  .sketch-stroke,
+  .brush-accent::after,
+  .sketch-float,
+  .sketch-float--sticky,
+  .sketch-float--dark,
+  .sketch-doodle,
+  .capability-card:hover .capability-card__blob,
+  .timeline-node__pulse {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .skill-bar__fill[data-target-width] {
+    width: var(--bar-width, 0%) !important;
+    transition: none !important;
+  }
+}

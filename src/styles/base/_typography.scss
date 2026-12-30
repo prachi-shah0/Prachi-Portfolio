@@ -1,0 +1,125 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.font-satoshi {
+  font-family: $font-satoshi;
+}
+
+.font-caveat {
+  font-family: $font-caveat;
+}
+
+.display-headline {
+  font-family: $font-satoshi;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+  color: $ink-primary;
+}
+
+.section-heading {
+  font-family: $font-satoshi;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: $ink-primary;
+}
+
+.section-kicker {
+  @include handwritten-kicker($soft-lavender);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.section-kicker--light {
+  @include handwritten-kicker(#C8B5E2);
+}
+
+.eyebrow-label {
+  font-family: $font-satoshi;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $royal-cobalt;
+}
+
+.brush-accent {
+  @include brush-highlight(rgba($soft-lavender, 0.34));
+}
+
+.hand-margin-note {
+  font-family: $font-caveat;
+  font-weight: 600;
+  font-size: 1.38rem;
+  line-height: 1.18;
+  color: $deep-indigo;
+  transform: rotate(-5deg);
+  user-select: none;
+}
+
+.hand-sticky-note {
+  font-family: $font-caveat;
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.22;
+  color: $violet-night;
+  background: linear-gradient(145deg, #EFE7FA 0%, #E3D6F5 100%);
+  border: 1px solid rgba($soft-lavender, 0.25);
+  border-radius: 0.35rem 0.35rem 1.25rem 0.35rem;
+  box-shadow: $shadow-sticky;
+  padding: 1rem 1.25rem;
+  transform: rotate(3.5deg);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 44px;
+    height: 16px;
+    background: rgba($periwinkle-sky, 0.32);
+    border-radius: 2px;
+  }
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: $violet-night;
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  transition: $transition-base;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $royal-cobalt, $soft-lavender);
+    border-radius: 2px;
+    transform-origin: left;
+    transition: transform 0.25s $ease-editorial;
+  }
+
+  svg {
+    transition: transform 0.25s $ease-editorial;
+  }
+
+  &:hover {
+    color: $royal-cobalt;
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+}

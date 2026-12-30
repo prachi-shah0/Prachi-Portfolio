@@ -1,0 +1,17 @@
+// =============================================================================
+// MASTER SCSS ENTRYPOINT
+// Orchestrates fixed Violet Night variables, Bootstrap 5 custom theme layer,
+// Satoshi & Caveat typography, and modular component stylesheets.
+// =============================================================================
+
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+@use 'vendors/bootstrap-custom';
+@use 'base/typography';
+@use 'base/animations';
+@use 'components/navbar';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/timeline';
+@use 'components/sections';
+@use 'components/footer';

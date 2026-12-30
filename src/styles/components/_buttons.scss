@@ -1,0 +1,104 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: $font-satoshi;
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1;
+  padding: 0.88rem 1.55rem;
+  border-radius: 0.78rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: $transition-base;
+  @include focus-ring;
+
+  svg {
+    transition: transform 0.25s $ease-editorial;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+
+  &--primary {
+    background-color: $violet-night;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -6px rgba($violet-night, 0.40);
+
+    &:hover {
+      background-color: $deep-indigo;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -8px rgba($deep-indigo, 0.48);
+    }
+  }
+
+  &--cobalt {
+    background-color: $royal-cobalt;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -6px rgba($royal-cobalt, 0.35);
+
+    &:hover {
+      background-color: $deep-indigo;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--outline {
+    background-color: $surface-white;
+    color: $violet-night;
+    border-color: rgba($violet-night, 0.24);
+
+    &:hover {
+      background-color: rgba($periwinkle-sky, 0.08);
+      border-color: $royal-cobalt;
+      color: $royal-cobalt;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--ghost-light {
+    background-color: rgba(#FFFFFF, 0.12);
+    color: #FFFFFF;
+    border-color: rgba(#FFFFFF, 0.24);
+
+    &:hover {
+      background-color: #FFFFFF;
+      color: $violet-night;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--sm {
+    padding: 0.65rem 1.2rem;
+    font-size: 0.87rem;
+    border-radius: 0.68rem;
+  }
+}
+
+.btn-circle-arrow {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba($violet-night, 0.16);
+  background-color: $surface-white;
+  color: $violet-night;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: $violet-night;
+    border-color: $violet-night;
+    color: #FFFFFF;
+    transform: translateX(2px);
+  }
+}

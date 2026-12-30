@@ -1,0 +1,123 @@
+@use '../abstracts/variables' as *;
+
+// =============================================================================
+// BOOTSTRAP COLLAPSE / ACCORDION FIX (Prevents Tailwind v4's .collapse
+// utility `visibility: collapse` from hiding expanded accordion content!)
+// =============================================================================
+
+.accordion-collapse.collapse {
+  visibility: visible !important;
+}
+
+.accordion-collapse.collapse:not(.show) {
+  display: none;
+}
+
+.accordion-collapse.collapse.show {
+  display: block;
+  visibility: visible !important;
+}
+
+.accordion-body {
+  color: $ink-primary;
+  background-color: $surface-white;
+}
+
+// =============================================================================
+// GUARANTEED EDITORIAL CONTAINER SPACING (Left & Right Balanced Gutters)
+// Prevents Tailwind v4's unpadded @layer utilities .container from stripping
+// horizontal padding or centering across mobile, tablet, laptop, and wide screens.
+// =============================================================================
+
+.container {
+  width: 100% !important;
+  max-width: 1380px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(1rem, 2.6vw, 2.25rem) !important;
+}
+
+.section-pad {
+  padding-top: 3.75rem;
+  padding-bottom: 3.75rem;
+
+  @media (min-width: 768px) {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-top: 5.25rem;
+    padding-bottom: 5.25rem;
+  }
+}
+
+.band-tinted {
+  background-color: $surface-tint;
+  border-top: 1px solid rgba($soft-lavender, 0.14);
+  border-bottom: 1px solid rgba($soft-lavender, 0.14);
+}
+
+// Signature Violet Night dark band (#2D1C42)
+.band-violet-night {
+  background-color: $violet-night;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba($periwinkle-sky, 0.20) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba($royal-cobalt, 0.22) 0%, transparent 46%),
+    linear-gradient(160deg, $violet-night 0%, #24163A 55%, #221740 100%);
+  color: #FAF8FC;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    pointer-events: none;
+    background: linear-gradient(90deg, $royal-cobalt 0%, $periwinkle-sky 38%, $soft-lavender 72%, $deep-indigo 100%);
+    opacity: 0.5;
+  }
+}
+
+// Seamless editorial watercolor blending onto #FAF8FC (no faint grey box edge)
+.hero-art-frame {
+  position: relative;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  }
+}
+
+.about-art-frame {
+  position: relative;
+
+  img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 1.5rem;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 72%, transparent 100%);
+  }
+}
+
+// Editorial stats hairline divider
+.stat-divider {
+  border-left: 1px solid rgba($violet-night, 0.16);
+  padding-left: 1.35rem;
+}
+
+// Decorative hand-drawn brush squiggles tucked cleanly in wide margins only
+.side-scribble {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.65;
+}

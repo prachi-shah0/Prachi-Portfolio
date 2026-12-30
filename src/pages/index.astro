@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SkillBar from '../components/SkillBar.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import HandwrittenNote from '../components/HandwrittenNote.astro';
+import Button from '../components/Button.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+import {
+  CAPABILITIES,
+  EXPERIENCES,
+  PROJECTS,
+  SITE_META,
+  SKILL_BARS,
+} from '../data/portfolio';
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+---
+
+<BaseLayout currentPath="/">
+  <!-- 1. EDITORIAL HERO -->
+  <Hero />
+
+  <!-- 2. CAPABILITIES / WHAT I DO -->
+  <section id="capabilities" class="section-pad relative overflow-hidden bg-canvas border-t border-violet-night/6">
+    <!-- Decorative Side Brush Squiggles (strictly on 2xl outer margins, never touching cards) -->
+    <svg
+      class="side-scribble sketch-doodle hidden 2xl:block absolute left-3 top-1/2 -translate-y-1/2 w-14 text-violet-night/70"
+      viewBox="0 0 80 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M12 22L44 74L28 38L62 96" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <svg
+      class="side-scribble sketch-doodle hidden 2xl:block absolute right-3 top-1/2 -translate-y-1/2 w-14 text-periwinkle/75"
+      viewBox="0 0 80 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M68 22L36 74L52 38L18 96" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <div class="container">
+      <SectionHeader
+        kicker="What I Do"
+        heading="AI Engineering for Production Teams."
+        description="From on-premise RAG and safeguarded tool-calling agents to high-volume Kafka pipelines, I engineer secure AI systems built for real enterprise workflows."
+        actionLabel="ALL CAPABILITIES"
+        actionHref="/capabilities"
+        showRays
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        {CAPABILITIES.map((cap, idx) => (
+          <div
+            class="h-full"
+            data-reveal="up"
+            style={`--reveal-delay: ${idx * 90}ms;`}
+          >
+            <CapabilityCard item={cap} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SELECTED WORK / FEATURED PROJECTS (4 Projects in Balanced 2x2 Grid) -->
+  <section id="projects" class="section-pad band-tinted">
+    <div class="container">
+      <SectionHeader
+        kicker="Selected Work"
+        heading="Projects I'm Proud Of"
+        description="Production AI platforms, safeguarded agents, and fast modern web experiences engineered from architecture to delivery."
+        actionLabel="View All Projects"
+        actionHref="/projects"
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {featuredProjects.map((project, idx) => (
+          <div
+            class="h-full"
+            data-reveal="up"
+            style={`--reveal-delay: ${idx * 95}ms;`}
+          >
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ABOUT ME & CORE PROFICIENCIES -->
+  <section id="about" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        <!-- Left Portrait + Floating Caveat Note -->
+        <div class="lg:col-span-4" data-reveal="left">
+          <div class="relative flex flex-col items-center">
+            <div class="self-start sm:ml-4 mb-1">
+              <HandwrittenNote
+                variant="margin"
+                lines={['Still Curious', 'Always Building ♡']}
+              />
+            </div>
+
+            <div class="about-art-frame">
+              <img
+                src="/images/about-portrait.jpg"
+                alt="Editorial portrait illustration of Prachi Shah holding a warm coffee mug surrounded by plants"
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Bio & CTA -->
+        <div class="lg:col-span-4" data-reveal="up" style="--reveal-delay: 80ms;">
+          <span class="section-kicker mb-1">About Me</span>
+          <h2 class="section-heading text-3xl sm:text-[2.15rem] mb-4">
+            {SITE_META.aboutHeadline}
+          </h2>
+          <p class="text-sm sm:text-[0.96rem] text-ink-muted leading-relaxed mb-6">
+            {SITE_META.aboutBio}
+          </p>
+          <Button href="/about" variant="primary" size="sm" arrow>
+            More About Me
+          </Button>
+        </div>
+
+        <!-- Right Animated Skill Proficiency Bars & Highlights -->
+        <div class="lg:col-span-4" data-reveal="right" style="--reveal-delay: 140ms;">
+          <div class="space-y-4 mb-7">
+            {SKILL_BARS.map((skill, idx) => (
+              <SkillBar skill={skill} delay={idx * 110} />
+            ))}
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-violet-night/10 text-center">
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-periwinkle/15 text-violet-night flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-ink leading-tight">On-Prem<br />Privacy</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-royal-cobalt/12 text-royal-cobalt flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-ink leading-tight">Production<br />Delivery</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-soft-lavender/18 text-soft-lavender flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-ink leading-tight">MSc Big Data<br />Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SIGNATURE VIOLET NIGHT BAND (#2D1C42) — ANIMATED EXPERIENCE TIMELINE CARDS -->
+  <section id="experience" class="section-pad band-violet-night">
+    <div class="container relative">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-reveal="up">
+        <div>
+          <span class="section-kicker section-kicker--light mb-1">Career Journey</span>
+          <h2 class="section-heading text-3xl sm:text-4xl lg:text-[2.65rem] text-white m-0">
+            Where I've Built Impact
+          </h2>
+        </div>
+
+        <div class="hidden lg:block pr-2">
+          <HandwrittenNote
+            variant="dark-inline"
+            lines={['Good Systems', 'Make Real', 'Impact ♡']}
+          />
+        </div>
+      </div>
+
+      <ExperienceTimeline items={EXPERIENCES} />
+
+      <div class="text-center mt-12" data-reveal="up">
+        <Button href="/experience" variant="ghost-light" size="sm" arrow>
+          Explore Full Experience &amp; Education
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EDITORIAL BOTTOM CONTACT CTA -->
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import EducationCard from '../components/EducationCard.astro';
+import HandwrittenNote from '../components/HandwrittenNote.astro';
+import Button from '../components/Button.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { EDUCATION, EXPERIENCES, SITE_META } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Experience — ${SITE_META.name}`}
+  description="Professional experience, architecture milestones, and education of Prachi Shah across Kavach Global Konnects, Technowire Data Science, and YHonk Organization."
+  currentPath="/experience"
+>
+  <!-- 1. EDITORIAL HEADER -->
+  <section class="pt-10 pb-12 lg:pt-14 lg:pb-16 bg-canvas">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="section-kicker">Career Journey</span>
+            <span class="font-caveat text-xl font-bold text-soft-lavender bg-soft-lavender/10 border border-soft-lavender/20 rounded-full px-3.5 py-0.5">
+              2+ Years Across AI, ML &amp; Data
+            </span>
+          </div>
+          <h1 class="display-headline text-4xl sm:text-5xl mb-4">
+            Experience &amp; <span class="brush-accent">Engineering Impact.</span>
+          </h1>
+          <p class="text-base sm:text-[1.05rem] text-ink-muted leading-relaxed m-0 max-w-2xl">
+            From foundational data analytics and fine-tuned NL-to-SQL chatbots to leading architecture-to-delivery on production on-premise LLM, Agentic AI, Kafka, ClickHouse, and ERP platforms.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:text-right">
+          <Button href="/projects" variant="primary" size="sm" arrow>
+            Explore Shipped Projects
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANIMATED VIOLET NIGHT TIMELINE -->
+  <section class="section-pad band-violet-night">
+    <div class="container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-reveal="up">
+        <div>
+          <span class="section-kicker section-kicker--light mb-1">Career Timeline</span>
+          <h2 class="section-heading text-3xl sm:text-4xl lg:text-[2.5rem] text-white m-0">
+            Visual Progression
+          </h2>
+        </div>
+
+        <div class="hidden lg:block pr-2">
+          <HandwrittenNote
+            variant="dark-inline"
+            lines={['Good Systems', 'Make Real', 'Impact ♡']}
+          />
+        </div>
+      </div>
+
+      <ExperienceTimeline items={EXPERIENCES} />
+    </div>
+  </section>
+
+  <!-- 3. FULL ROLE-BY-ROLE CONTRIBUTIONS (All Resume Details Clearly Visible) -->
+  <section id="detailed-contributions" class="section-pad band-tinted">
+    <div class="container">
+      <SectionHeader
+        kicker="Detailed Breakdown"
+        heading="Complete Role Contributions"
+        description="Every technical architecture milestone, pipeline, and security control delivered across my career."
+      />
+
+      <div class="space-y-6">
+        {EXPERIENCES.map((exp, idx) => (
+          <article
+            class="bg-white rounded-3xl border border-violet-night/10 shadow-[0_12px_32px_-14px_rgba(45,28,66,0.10)] p-6 sm:p-8"
+            data-reveal="up"
+            style={`--reveal-delay: ${idx * 80}ms;`}
+          >
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-violet-night/10">
+              <div class="flex items-center gap-4">
+                <div
+                  class="timeline-card__monogram !w-12 !h-12 !text-base"
+                  style={`background-color: ${exp.monogramColor};`}
+                  aria-hidden="true"
+                >
+                  {exp.monogram}
+                </div>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-ink m-0">
+                    {exp.role}
+                  </h3>
+                  <p class="text-sm font-semibold text-soft-lavender m-0 mt-0.5">
+                    {exp.company} · {exp.location}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-caveat text-xl font-bold text-deep-indigo">
+                  {exp.milestone}
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royal-cobalt bg-royal-cobalt/10 px-3.5 py-1.5 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-cobalt"></span>
+                  {exp.period}
+                </span>
+              </div>
+            </div>
+
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 ps-0 list-none mb-6">
+              {exp.highlights.map((bullet) => (
+                <li class="flex items-start gap-2.5 text-sm sm:text-[0.94rem] text-ink leading-relaxed">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-royal-cobalt" aria-hidden="true">
+                    <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-violet-night/8">
+              {exp.tags.map((tag) => (
+                <span class="tech-pill">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION -->
+  <section class="section-pad bg-canvas">
+    <div class="container">
+      <SectionHeader
+        kicker="Academic Foundation"
+        heading="Education"
+        actionLabel="More About Me"
+        actionHref="/about"
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {EDUCATION.map((edu) => (
+          <div class="h-full">
+            <EducationCard item={edu} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

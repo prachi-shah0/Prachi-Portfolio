@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import HandwrittenNote from '../components/HandwrittenNote.astro';
+import { PROJECTS, SITE_META } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Projects — ${SITE_META.name}`}
+  description="Explore production AI platforms, on-premise RAG systems, Agentic AI workflows, Kafka + ClickHouse pipelines, and academic deep learning projects by Prachi Shah."
+  currentPath="/projects"
+>
+  <!-- Page Header -->
+  <section class="pt-12 pb-10 bg-canvas">
+    <div class="container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="section-kicker mb-1">Selected &amp; Academic Work</span>
+          <h1 class="display-headline text-4xl sm:text-5xl mb-4">
+            Systems Built for <span class="brush-accent">Real-World Scale.</span>
+          </h1>
+          <p class="text-ink-muted text-base leading-relaxed m-0">
+            From on-premise RAG platforms and safeguarded multi-step AI agents to enterprise HR ERP integrations and deep learning research.
+          </p>
+        </div>
+
+        <div class="hidden lg:block">
+          <HandwrittenNote
+            variant="margin"
+            lines={['Architecture', 'to Production', 'Delivery ✓']}
+          />
+        </div>
+      </div>
+
+      <!-- Bootstrap 5 Nav-Pills Interactive Filter -->
+      <div class="mt-8">
+        <ul class="nav nav-pills gap-2" id="project-filter-pills" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active text-sm font-semibold px-4 py-2" data-filter="all" type="button">
+              All Projects ({PROJECTS.length})
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-sm font-semibold px-4 py-2" data-filter="production" type="button">
+              Production Platforms
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-sm font-semibold px-4 py-2" data-filter="ai" type="button">
+              LLM, RAG &amp; Agentic AI
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-sm font-semibold px-4 py-2" data-filter="web-erp" type="button">
+              Web &amp; ERP
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link text-sm font-semibold px-4 py-2" data-filter="academic" type="button">
+              Academic Research
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid -->
+  <section class="pb-16 band-tinted pt-12">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8" id="projects-grid">
+        {PROJECTS.map((project) => {
+          const buckets = ['all'];
+          if (project.featured || project.slug === 'nl-to-sql-chatbot') buckets.push('production');
+          if (
+            ['inotes', 'lakshya', 'nl-to-sql-chatbot', 'image-captioning-vit-gpt2', 'text-summarization-tts'].includes(
+              project.slug
+            )
+          ) {
+            buckets.push('ai');
+          }
+          if (['konverthr', 'konvert-erp-website'].includes(project.slug)) {
+            buckets.push('web-erp');
+          }
+          if (project.company.includes('Xavier')) buckets.push('academic');
+
+          return (
+            <div class="h-full project-filter-item" data-buckets={buckets.join(',')} data-reveal="up">
+              <ProjectCard project={project} detailed />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>('#project-filter-pills button[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('.project-filter-item');
+
+  pills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter || 'all';
+      pills.forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      items.forEach((item) => {
+        const buckets = (item.dataset.buckets || '').split(',');
+        const matches = filter === 'all' || buckets.includes(filter);
+        item.classList.toggle('hidden', !matches);
+      });
+    });
+  });
+</script>

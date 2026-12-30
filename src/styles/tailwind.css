@@ -1,0 +1,46 @@
+@layer theme, base, bootstrap, components, utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Fixed Violet Night Palette */
+  --color-violet-night: #2D1C42;
+  --color-royal-cobalt: #004AAD;
+  --color-periwinkle: #5C6FC6;
+  --color-deep-indigo: #2F236B;
+  --color-soft-lavender: #7A5498;
+
+  /* Editorial Neutrals harmonized with Violet Night */
+  --color-canvas: #FAF8FC;
+  --color-surface-tint: #F2EEF9;
+  --color-surface-card: #FFFFFF;
+  --color-midnight: #190F26;
+  --color-ink: #1E162B;
+  --color-ink-muted: #524766;
+
+  /* Typography */
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(92, 111, 198, 0.25);
+    color: var(--color-violet-night);
+  }
+}

@@ -1,0 +1,254 @@
+@use '../abstracts/variables' as *;
+
+// =============================================================================
+// ANIMATED SKETCH TIMELINE CARDS (Inside Signature Violet Night #2D1C42 Band)
+// =============================================================================
+
+.experience-timeline {
+  position: relative;
+  padding-block: 1rem 0.5rem;
+
+  // Vertical dashed hand-sketched spine
+  &__spine {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.9rem;
+    width: 3px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba($periwinkle-sky, 0.78) 0px,
+      rgba($periwinkle-sky, 0.78) 9px,
+      transparent 9px,
+      transparent 17px
+    );
+    border-radius: 99px;
+    transform-origin: top center;
+    transform: scaleY(0.15);
+    opacity: 0.35;
+    transition: transform 1.2s $ease-editorial, opacity 0.8s ease;
+
+    @media (min-width: 992px) {
+      left: 50%;
+      transform: translateX(-50%) scaleY(0.15);
+    }
+  }
+
+  &.is-visible &__spine {
+    transform: scaleY(1);
+    opacity: 1;
+
+    @media (min-width: 992px) {
+      transform: translateX(-50%) scaleY(1);
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    position: relative;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-left: 2.65rem;
+
+  @media (min-width: 640px) {
+    padding-left: 3.25rem;
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1fr 4.5rem 1fr;
+    align-items: center;
+    padding-left: 0;
+  }
+
+  // Center node dot + glowing pulse ring
+  &__marker {
+    position: absolute;
+    left: -0.05rem;
+    top: 1.5rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+
+    @media (min-width: 992px) {
+      position: relative;
+      left: auto;
+      top: auto;
+      grid-column: 2;
+      grid-row: 1;
+      margin-inline: auto;
+    }
+  }
+
+  &__dot {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    border: 3px solid #FAF8FC;
+    box-shadow: 0 0 0 4px rgba($periwinkle-sky, 0.28);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s $ease-editorial, box-shadow 0.3s $ease-editorial;
+  }
+
+  &__pulse {
+    position: absolute;
+    inset: 0.2rem;
+    border-radius: 50%;
+    background-color: rgba($periwinkle-sky, 0.55);
+    animation: sketchPulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    z-index: 1;
+  }
+
+  &:hover &__dot {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 6px rgba($periwinkle-sky, 0.42);
+  }
+
+  // Card side positioning on desktop (alternating left/right)
+  &__card-wrap {
+    position: relative;
+
+    @media (min-width: 992px) {
+      grid-row: 1;
+    }
+  }
+
+  &__meta-side {
+    display: none;
+
+    @media (min-width: 992px) {
+      display: flex;
+      flex-direction: column;
+      grid-row: 1;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  // Odd items: card on Left, handwritten milestone on Right
+  &--left &__card-wrap {
+    @media (min-width: 992px) {
+      grid-column: 1;
+    }
+  }
+
+  &--left &__meta-side {
+    @media (min-width: 992px) {
+      grid-column: 3;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  // Even items: card on Right, handwritten milestone on Left
+  &--right &__card-wrap {
+    @media (min-width: 992px) {
+      grid-column: 3;
+    }
+  }
+
+  &--right &__meta-side {
+    @media (min-width: 992px) {
+      grid-column: 1;
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+}
+
+.timeline-card {
+  background-color: $surface-white;
+  color: $ink-primary;
+  border-radius: $radius-lg;
+  padding: 1.25rem 1.25rem;
+  border: 1.5px solid rgba(#FFFFFF, 0.24);
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.40),
+    0 0 0 1px rgba($periwinkle-sky, 0.14);
+  position: relative;
+  transition: transform 0.35s $ease-editorial, box-shadow 0.35s $ease-editorial, border-color 0.3s ease;
+
+  @media (min-width: 640px) {
+    padding: 1.65rem 1.75rem;
+  }
+
+  // Hand-sketched subtle corner accent line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 1.85rem;
+    left: -1.1rem;
+    width: 1.05rem;
+    height: 2px;
+    background: linear-gradient(90deg, rgba($periwinkle-sky, 0.85), rgba(#FFFFFF, 0.9));
+    border-radius: 2px;
+
+    @media (min-width: 992px) {
+      display: none;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba($periwinkle-sky, 0.65);
+    box-shadow:
+      0 26px 46px -14px rgba(0, 0, 0, 0.52),
+      0 0 0 3px rgba($periwinkle-sky, 0.22);
+  }
+
+  &__monogram {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-satoshi;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    box-shadow: 0 8px 16px -6px rgba($violet-night, 0.35);
+    transition: transform 0.3s $ease-editorial;
+  }
+
+  &:hover &__monogram {
+    transform: rotate(-4deg) scale(1.06);
+  }
+
+  &__bullets {
+    margin: 0.85rem 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: $ink-muted;
+    }
+  }
+}
+
+.timeline-milestone-note {
+  font-family: $font-caveat;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #DFD2F2;
+  margin-top: 0.35rem;
+}

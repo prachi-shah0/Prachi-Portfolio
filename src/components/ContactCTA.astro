@@ -1,0 +1,102 @@
+---
+import { SITE_META } from '../data/portfolio';
+import Button from './Button.astro';
+import HandwrittenNote from './HandwrittenNote.astro';
+---
+
+<section class="section-pad relative overflow-hidden bg-canvas">
+  <div class="container">
+    <div class="relative rounded-3xl bg-white border border-violet-night/10 shadow-[0_18px_45px_-18px_rgba(45,28,66,0.14)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16" data-reveal="scale">
+      <!-- Left Decorative Stacked Books / Notebook Illustration (Violet Night Palette) -->
+      <div class="hidden lg:block absolute -left-3 -bottom-3 w-40 pointer-events-none select-none sketch-doodle" aria-hidden="true">
+        <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="112" width="146" height="28" rx="6" fill="#2D1C42" stroke="#1E162B" stroke-width="2" />
+          <path d="M28 126h44" stroke="#FAF8FC" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+          <rect x="26" y="84" width="132" height="28" rx="6" fill="#004AAD" stroke="#1E162B" stroke-width="2" />
+          <path d="M36 98h52" stroke="#FAF8FC" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+          <rect x="16" y="56" width="138" height="28" rx="6" fill="#5C6FC6" stroke="#1E162B" stroke-width="2" />
+          <path d="M28 70h48" stroke="#FAF8FC" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+          <rect x="30" y="28" width="120" height="28" rx="6" fill="#7A5498" stroke="#1E162B" stroke-width="2" />
+          <path d="M42 42h40" stroke="#FAF8FC" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+          <circle cx="164" cy="40" r="6" fill="#5C6FC6" opacity="0.35" />
+          <path d="M168 62l8-6M172 74h9" stroke="#7A5498" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Right Taped Caveat Sticky Note -->
+      <div class="hidden lg:block absolute right-8 -top-6">
+        <HandwrittenNote
+          variant="sticky"
+          lines={['Ideas', 'AI Systems', 'Collaborations', 'Always Welcome :)']}
+        />
+      </div>
+
+      <!-- Centered Editorial CTA -->
+      <div class="max-w-2xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center justify-center gap-3 mb-2">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" class="text-soft-lavender sketch-rays sketch-rays--auto" aria-hidden="true">
+            <path d="M15 4l-2 7M5 10l6 4M6 21l6-3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+          <span class="section-kicker">Let's Connect</span>
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" class="text-royal-cobalt scale-x-[-1] sketch-rays sketch-rays--auto" aria-hidden="true">
+            <path d="M15 4l-2 7M5 10l6 4M6 21l6-3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 class="section-heading text-3xl sm:text-4xl lg:text-[2.65rem] mb-4">
+          Let's Build Something <span class="brush-accent">Meaningful</span>
+        </h2>
+
+        <p class="text-ink-muted text-base leading-relaxed mb-8 max-w-xl mx-auto">
+          Looking for an AI Engineer to architect on-premise RAG, safeguarded Agentic AI workflows,
+          or scalable FastAPI &amp; Kafka platforms? I'd love to hear from you.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <Button href="/contact" variant="primary" arrow>
+            Start a Conversation
+          </Button>
+
+          <button
+            type="button"
+            id="copy-email-cta"
+            data-email={SITE_META.email}
+            class="btn-editorial btn-editorial--outline"
+            title="Click to copy email address"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span id="copy-email-label">{SITE_META.email}</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-ink-muted mt-5 mb-0">
+          Based in <strong class="text-violet-night">{SITE_META.location}</strong> · Open to impactful AI Engineering roles &amp; collaborations
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-cta');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyLabel.textContent;
+        copyLabel.textContent = 'Copied to clipboard!';
+        setTimeout(() => {
+          copyLabel.textContent = original;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,38 @@
+---
+export interface Props {
+  lines: string[];
+  variant?: 'margin' | 'sticky' | 'dark-inline';
+  class?: string;
+}
+
+const { lines, variant = 'margin', class: className = '' } = Astro.props;
+---
+
+{variant === 'sticky' ? (
+  <aside
+    class:list={['hand-sticky-note sketch-float--sticky inline-block text-center', className]}
+    aria-hidden="true"
+  >
+    {lines.map((line) => (
+      <span class="block">{line}</span>
+    ))}
+  </aside>
+) : variant === 'dark-inline' ? (
+  <aside
+    class:list={[
+      'font-caveat text-2xl leading-tight text-[#D7C7EE] sketch-float--dark select-none',
+      className,
+    ]}
+    aria-hidden="true"
+  >
+    {lines.map((line) => (
+      <span class="block">{line}</span>
+    ))}
+  </aside>
+) : (
+  <aside class:list={['hand-margin-note sketch-float', className]} aria-hidden="true">
+    {lines.map((line) => (
+      <span class="block">{line}</span>
+    ))}
+  </aside>
+)}

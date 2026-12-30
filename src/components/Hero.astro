@@ -1,0 +1,114 @@
+---
+import { HERO_STATS, SITE_META } from '../data/portfolio';
+import Button from './Button.astro';
+import HandwrittenNote from './HandwrittenNote.astro';
+---
+
+<section class="relative pt-8 pb-14 lg:pt-12 lg:pb-20 overflow-hidden bg-canvas">
+  <div class="container relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10">
+      <!-- Left Editorial Copy with Integrated Handwritten Caveat Side Note (Never Clipped!) -->
+      <div class="lg:col-span-6">
+        <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5 xl:gap-7">
+          <!-- Stacked Handwritten Caveat Margin Note (Inside Container — Always 100% Visible) -->
+          <div class="shrink-0 sm:pt-8 sm:w-[98px] xl:w-[112px]">
+            <div class="hidden sm:block">
+              <HandwrittenNote
+                variant="margin"
+                lines={['LLMs', 'RAG', 'Agentic AI', 'Built for', 'Privacy']}
+                class="!text-[1.32rem] xl:!text-[1.42rem]"
+              />
+              <svg
+                width="44"
+                height="28"
+                viewBox="0 0 44 28"
+                fill="none"
+                class="mt-2 ml-3 text-soft-lavender"
+                aria-hidden="true"
+              >
+                <path
+                  class="sketch-stroke"
+                  style="--sketch-length: 70;"
+                  d="M3 4c12 1 22 6 34 18m0 0-9-1m9 1-2-9"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Mobile Compact Handwritten Note -->
+            <p class="sm:hidden font-caveat text-xl font-bold text-deep-indigo m-0 -rotate-1">
+              LLMs · RAG · Agentic AI · Built for Privacy
+            </p>
+          </div>
+
+          <!-- Main Headline, Subtitle, CTAs & Stats -->
+          <div class="flex-1 min-w-0">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="eyebrow-label">{SITE_META.heroEyebrow}</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-periwinkle animate-pulse" aria-hidden="true"></span>
+            </div>
+
+            <h1 class="display-headline text-4xl sm:text-[2.85rem] xl:text-[3.55rem] mb-5">
+              <span class="block">{SITE_META.heroHeadlineTop}</span>
+              <span class="block">{SITE_META.heroHeadlineMid}</span>
+              <span class="brush-accent">{SITE_META.heroHeadlineHighlight}</span>
+            </h1>
+
+            <p class="text-base sm:text-[1.02rem] text-ink-muted leading-relaxed mb-7 max-w-xl">
+              {SITE_META.heroSubtitle}
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 mb-9">
+              <Button href="/projects" variant="primary" arrow>
+                View My Work
+              </Button>
+              <Button href="/contact" variant="outline">
+                Let's Talk
+              </Button>
+            </div>
+
+            <!-- Editorial Stats Strip -->
+            <div class="flex flex-wrap items-start gap-x-6 gap-y-4 pt-2">
+              {HERO_STATS.map((stat, idx) => (
+                <div class:list={[idx > 0 ? 'stat-divider' : '']}>
+                  <div class="text-2xl sm:text-[1.65rem] font-black text-violet-night tracking-tight leading-none mb-1">
+                    {stat.value}
+                  </div>
+                  <div class="text-xs font-medium text-ink-muted">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Custom Violet Night Editorial Illustration -->
+      <div class="lg:col-span-6" data-reveal="scale" style="--reveal-delay: 120ms;">
+        <div class="hero-art-frame relative max-w-[600px] mx-auto">
+          <img
+            src="/images/hero-illustration.jpg"
+            alt="Editorial illustration of Prachi Shah, AI Engineer, working on local LLM and neural network systems at her desk"
+            width="1200"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+
+          <!-- Subtle Handwritten Caveat Caption Pill -->
+          <div class="inline-flex items-center gap-2 mt-3 sm:mt-0 sm:absolute sm:-bottom-3 sm:left-6 bg-white/95 backdrop-blur border border-violet-night/12 rounded-2xl px-4 py-2 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-royal-cobalt shrink-0"></span>
+            <span class="font-caveat text-lg font-bold text-violet-night leading-none">
+              On-Prem RAG · Ollama · Agentic AI
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

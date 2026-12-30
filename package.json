@@ -1,0 +1,22 @@
+{
+  "name": "prachi-shah-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "AI Engineer Portfolio for Prachi Shah built with Astro, Tailwind CSS, Sass/SCSS, Bootstrap 5, and Sitemap.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource/caveat": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "bootstrap": "^5.3.5",
+    "sass": "^1.87.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

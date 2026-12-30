@@ -1,0 +1,177 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// 1. Capability / Service Card ("What I Do" 4-column grid)
+.capability-card {
+  @include editorial-card($surface-white);
+  padding: 2rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+
+  &__blob {
+    width: 6.2rem;
+    height: 5.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.35rem;
+    position: relative;
+    transition: transform 0.35s $ease-editorial;
+
+    &--lavender {
+      background-color: $blob-lavender;
+      border-radius: 58% 42% 48% 52% / 44% 58% 42% 56%;
+    }
+
+    &--periwinkle {
+      background-color: $blob-periwinkle;
+      border-radius: 46% 54% 62% 38% / 55% 44% 56% 45%;
+    }
+
+    &--cobalt {
+      background-color: $blob-cobalt;
+      border-radius: 62% 38% 45% 55% / 50% 60% 40% 50%;
+    }
+
+    &--indigo {
+      background-color: $blob-indigo;
+      border-radius: 49% 51% 42% 58% / 58% 42% 58% 42%;
+    }
+  }
+
+  &:hover &__blob {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+
+// 2. Project Card ("Projects I'm Proud Of")
+.project-card {
+  @include editorial-card($surface-white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: $violet-night;
+    border-bottom: 1px solid $border-subtle;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s $ease-editorial;
+    }
+  }
+
+  &:hover &__media img {
+    transform: scale(1.045);
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba($violet-night, 0.82);
+    backdrop-filter: blur(8px);
+    color: #FAF8FC;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.34rem 0.75rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(#FFFFFF, 0.16);
+  }
+
+  &__body {
+    padding: 1.5rem 1.6rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &:hover .btn-circle-arrow {
+    background-color: $violet-night;
+    border-color: $violet-night;
+    color: #FFFFFF;
+  }
+}
+
+// 3. Experience Impact Card (Inside the Violet Night dark band)
+.impact-card {
+  background-color: $surface-white;
+  border-radius: $radius-lg;
+  padding: 1.65rem 1.55rem;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(#FFFFFF, 0.18);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.48);
+  }
+
+  &__monogram {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-satoshi;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+}
+
+// 4. Skill Bar Component (Mirroring reference's clean horizontal progress bars)
+.skill-bar {
+  &__track {
+    width: 100%;
+    height: 0.56rem;
+    border-radius: $radius-pill;
+    background-color: rgba($violet-night, 0.09);
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: $radius-pill;
+    transition: width 0.8s $ease-editorial;
+
+    &--violet   { background: linear-gradient(90deg, $violet-night, $deep-indigo); }
+    &--cobalt   { background: linear-gradient(90deg, $royal-cobalt, $periwinkle-sky); }
+    &--periwinkle { background: linear-gradient(90deg, $periwinkle-sky, $soft-lavender); }
+    &--lavender { background: linear-gradient(90deg, $soft-lavender, $deep-indigo); }
+  }
+}
+
+// 5. Tech Pill Tag
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: $deep-indigo;
+  background-color: rgba($periwinkle-sky, 0.11);
+  border: 1px solid rgba($periwinkle-sky, 0.22);
+  padding: 0.28rem 0.68rem;
+  border-radius: $radius-pill;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($royal-cobalt, 0.14);
+    color: $royal-cobalt;
+  }
+}

@@ -1,0 +1,78 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'cobalt' | 'outline' | 'ghost-light';
+  size?: 'md' | 'sm';
+  arrow?: boolean;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  arrow = false,
+  class: className = '',
+  type = 'button',
+  target,
+  rel,
+  ariaLabel,
+} = Astro.props;
+
+const classes = [
+  'btn-editorial',
+  `btn-editorial--${variant}`,
+  size === 'sm' ? 'btn-editorial--sm' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes} target={target} rel={rel} aria-label={ariaLabel}>
+    <slot />
+    {arrow && (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4.167 10h11.666m0 0-4.166-4.167M15.833 10l-4.166 4.167"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )}
+  </a>
+) : (
+  <button type={type} class={classes} aria-label={ariaLabel}>
+    <slot />
+    {arrow && (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4.167 10h11.666m0 0-4.166-4.167M15.833 10l-4.166 4.167"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )}
+  </button>
+)}

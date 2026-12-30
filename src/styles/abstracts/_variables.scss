@@ -1,0 +1,60 @@
+// =============================================================================
+// FIXED PORTFOLIO COLOR PALETTE — "VIOLET NIGHT"
+// Anchored to the shared Color Combination specification
+// =============================================================================
+
+$violet-night:   #2D1C42; // Primary dark anchor (hero CTAs, signature dark band, headings)
+$royal-cobalt:   #004AAD; // Primary interactive accent (links, active highlights, badges)
+$periwinkle-sky: #5C6FC6; // Secondary blue-violet accent (icons, glows, skill bars)
+$deep-indigo:    #2F236B; // Rich indigo (hover states, secondary darks, strong accents)
+$soft-lavender:  #7A5498; // Editorial script accent (Caveat kickers, underlines, pastel washes)
+
+// Harmonized Editorial Neutrals
+$canvas-bg:       #FAF8FC; // Warm lavender-tinted editorial paper canvas
+$surface-tint:    #F2EEF9; // Soft tinted band background (Selected Work / Education)
+$surface-white:   #FFFFFF; // Crisp card surface
+$midnight-footer: #190F26; // Deepest midnight violet for footer
+$ink-primary:     #1E162B; // High-contrast body & heading ink
+$ink-muted:       #524766; // Secondary body copy
+$border-subtle:   rgba($violet-night, 0.10);
+$border-strong:   rgba($violet-night, 0.20);
+
+// Pastel watercolor blob tints derived from the 5 fixed palette colors
+$blob-lavender:   rgba($soft-lavender, 0.22);
+$blob-periwinkle: rgba($periwinkle-sky, 0.24);
+$blob-cobalt:     rgba($royal-cobalt, 0.14);
+$blob-indigo:     rgba($deep-indigo, 0.16);
+
+// Typography
+$font-satoshi: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-caveat:  'Caveat', cursive;
+
+// Radii & Shadows
+$radius-sm:   0.625rem;
+$radius-md:   1rem;
+$radius-lg:   1.375rem;
+$radius-pill: 9999px;
+
+$shadow-card:       0 6px 24px -6px rgba($violet-night, 0.08), 0 2px 6px -2px rgba($violet-night, 0.04);
+$shadow-card-hover: 0 18px 38px -10px rgba($violet-night, 0.16), 0 4px 12px -4px rgba($royal-cobalt, 0.08);
+$shadow-sticky:     0 10px 25px -8px rgba($violet-night, 0.16);
+
+// Motion
+$ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-base: all 0.28s $ease-editorial;
+
+// CSS Custom Properties export for runtime styling & inline SVGs
+:root {
+  --violet-night: #{$violet-night};
+  --royal-cobalt: #{$royal-cobalt};
+  --periwinkle-sky: #{$periwinkle-sky};
+  --deep-indigo: #{$deep-indigo};
+  --soft-lavender: #{$soft-lavender};
+  --canvas-bg: #{$canvas-bg};
+  --surface-tint: #{$surface-tint};
+  --surface-white: #{$surface-white};
+  --midnight-footer: #{$midnight-footer};
+  --ink-primary: #{$ink-primary};
+  --ink-muted: #{$ink-muted};
+  --border-subtle: #{$border-subtle};
+}

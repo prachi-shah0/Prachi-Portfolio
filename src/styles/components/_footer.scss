@@ -1,0 +1,51 @@
+@use '../abstracts/variables' as *;
+
+.site-footer {
+  background-color: $midnight-footer;
+  color: rgba(#FAF8FC, 0.86);
+  border-top: 1px solid rgba($periwinkle-sky, 0.22);
+
+  &__brand {
+    font-family: $font-caveat;
+    font-weight: 700;
+    font-size: 2.15rem;
+    color: #FAF8FC;
+    text-decoration: none;
+
+    &:hover {
+      color: #C8B5E2;
+    }
+  }
+
+  &__link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(#FAF8FC, 0.74);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #FFFFFF;
+    }
+  }
+
+  &__social {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(#FFFFFF, 0.08);
+    border: 1px solid rgba(#FFFFFF, 0.14);
+    color: #FAF8FC;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background-color: $royal-cobalt;
+      border-color: $periwinkle-sky;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+  }
+}

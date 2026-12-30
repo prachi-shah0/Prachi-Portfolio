@@ -1,0 +1,30 @@
+---
+import type { EducationItem } from '../data/portfolio';
+
+export interface Props {
+  item: EducationItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="card border-0 h-100 rounded-2xl bg-white border border-violet-night/10 shadow-[0_8px_24px_-10px_rgba(45,28,66,0.10)] p-6">
+  <div class="flex items-center justify-between gap-3 mb-3">
+    <span class="badge bg-primary/10 text-royal-cobalt font-bold text-xs px-3 py-1.5 rounded-full">
+      {item.period}
+    </span>
+    <span class="text-xs font-medium text-ink-muted">{item.location}</span>
+  </div>
+
+  <h3 class="text-lg font-extrabold text-ink mb-1">
+    {item.degree}
+  </h3>
+
+  <p class="text-sm font-bold text-soft-lavender mb-3">
+    {item.institution}
+  </p>
+
+  <p class="text-sm text-ink-muted leading-relaxed m-0">
+    {item.focus}
+  </p>
+</article>

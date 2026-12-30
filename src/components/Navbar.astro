@@ -1,0 +1,139 @@
+---
+import { NAV_ITEMS, SITE_META } from '../data/portfolio';
+import Button from './Button.astro';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  if (href.startsWith('/#')) return false;
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="site-navbar">
+  <div class="container py-3">
+    <nav class="flex items-center justify-between gap-4" aria-label="Primary navigation">
+      <!-- Handwritten Caveat Brand Signature -->
+      <a href="/" class="site-navbar__brand group" aria-label={`${SITE_META.name} Home`}>
+        <span>{SITE_META.brandMark}</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          class="text-soft-lavender -mt-3 transition-transform duration-300 group-hover:rotate-12"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 13L9 5M10 15L16 10M11 6L15 3"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg
+          class="site-navbar__brand-underline"
+          viewBox="0 0 130 10"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            class="sketch-stroke"
+            style="--sketch-length: 140;"
+            d="M2 7.5C32 3.2 84 2.1 128 6.4"
+            stroke="#7A5498"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            opacity="0.78"
+          />
+        </svg>
+      </a>
+
+      <!-- Desktop Centered Navigation -->
+      <ul class="hidden lg:flex items-center gap-1 m-0 p-0 list-none">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'site-navbar__nav-link',
+                { 'site-navbar__nav-link--active': isActive(item.href) },
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Desktop Right CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <Button href="/contact" variant="primary" size="sm" arrow>
+          Let's Work Together
+        </Button>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-violet-night/15 bg-white text-violet-night hover:border-royal-cobalt transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="site-navbar__mobile-panel hidden lg:hidden">
+    <div class="container py-4 flex flex-col gap-2">
+      {NAV_ITEMS.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'site-navbar__nav-link block py-2.5 px-3',
+            { 'site-navbar__nav-link--active': isActive(item.href) },
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="pt-2">
+        <Button href="/contact" variant="primary" size="sm" arrow class="w-full">
+          Let's Work Together
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

@@ -1,0 +1,93 @@
+---
+export interface Props {
+  kicker: string;
+  heading: string;
+  description?: string;
+  actionLabel?: string;
+  actionHref?: string;
+  theme?: 'light' | 'dark';
+  showRays?: boolean;
+}
+
+const {
+  kicker,
+  heading,
+  description,
+  actionLabel,
+  actionHref,
+  theme = 'light',
+  showRays = false,
+} = Astro.props;
+
+const isDark = theme === 'dark';
+---
+
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-reveal="up">
+  <div class="max-w-2xl relative">
+    <div class="flex items-center gap-2 mb-1">
+      {showRays && (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 28 28"
+          fill="none"
+          class:list={['sketch-rays', isDark ? 'text-periwinkle' : 'text-soft-lavender']}
+          aria-hidden="true"
+        >
+          <path
+            d="M14 4L12 10M5 11L11 14M6 21L12 18"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      )}
+      <span class:list={['section-kicker', { 'section-kicker--light': isDark }]}>
+        {kicker}
+      </span>
+    </div>
+
+    <h2
+      class:list={[
+        'section-heading text-3xl sm:text-4xl lg:text-[2.65rem] m-0',
+        isDark ? 'text-white' : 'text-ink',
+      ]}
+    >
+      {heading}
+    </h2>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center gap-4 lg:max-w-md lg:justify-end">
+    {description && (
+      <p
+        class:list={[
+          'text-sm sm:text-[0.95rem] leading-relaxed m-0',
+          isDark ? 'text-white/75' : 'text-ink-muted',
+        ]}
+      >
+        {description}
+      </p>
+    )}
+
+    {actionLabel && actionHref && (
+      <a
+        href={actionHref}
+        class:list={[
+          'editorial-link shrink-0',
+          isDark ? 'text-white hover:text-periwinkle' : '',
+        ]}
+      >
+        <span>{actionLabel}</span>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M4.167 10h11.666m0 0-4.166-4.167M15.833 10l-4.166 4.167"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    )}
+  </div>
+</div>
